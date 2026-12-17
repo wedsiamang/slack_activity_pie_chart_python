@@ -1,0 +1,5 @@
+.env
+venv/
+*.db
+pie.png
+__pycache__/
