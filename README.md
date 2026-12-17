@@ -1,6 +1,6 @@
 ## slack bolt matplotlib python study
 
-Pythonを学習しています。Slackからモーダルフォーム送信して、SQliteに値を保存し、ファイルアップロードした円グラフをチャンネルに投稿するアプリです。
+Pythonを学習しています。Slackからモーダルフォーム送信して、SQLiteに値を保存し、ファイルアップロードした円グラフをチャンネルに投稿するアプリです。
 
 ### できること
 
@@ -13,11 +13,6 @@ Pythonを学習しています。Slackからモーダルフォーム送信して
 - Python 3 / Slack Bolt for Python（Socket Mode）
 - SQLite
 - matplotlib
-
-### グラフ
-
-[![pie_graph](./images/sample_pie.png)]
-
 
 ### 動かし方
 
@@ -43,6 +38,10 @@ Javaとの差分についてチュートリアルを読み、作ってみるこ�
 - [modal](https://docs.slack.dev/tools/bolt-python/concepts/view-submissions/)
 - [action](https://docs.slack.dev/tools/bolt-python/concepts/actions/)
 - [File Upload](https://docs.slack.dev/tools/python-slack-sdk/tutorial/uploading-files/)
+
+### グラフ
+![pie_graph](./images/sample_pie.png)
+
 
 ### 今後実装したいこと
 - データベースに保存したライフログ入力値を、ユーザーID毎に集計しグラフに反映させたい
