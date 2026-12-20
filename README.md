@@ -1,6 +1,8 @@
 ## slack bolt matplotlib python study
 
-Pythonを学習しています。Slackからモーダルフォーム送信して、SQliteに値を保存し、ファイルアップロードした円グラフをチャンネルに投稿するアプリです。
+Pythonを学習しています。Slackからモーダルフォーム送信して、SQliteに値を保存し、ファイルアップロードした円グラフをチャンネルに投稿するアプリです。  
+ユーザー毎に1日の複数回の学習ログ投稿を、1つの円グラフに集約記録します。  
+24時間メモリに沿った学習時刻と時間を表示することができます。
 
 ### できること
 
@@ -34,7 +36,7 @@ Pythonを学習しています。Slackからモーダルフォーム送信して
 
 ### 学習時間と参照資料
 
-学習時間：約2週間 (Pythonチュートリアル,アプリ実装)
+学習時間：約3週間 (Pythonチュートリアル,アプリ実装)
 Javaとの差分についてチュートリアルを読み、作ってみることにした
 
 - [Python](https://docs.python.org/ja/3/tutorial/)
@@ -42,10 +44,11 @@ Javaとの差分についてチュートリアルを読み、作ってみるこ�
 - [matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html)
 - [modal](https://docs.slack.dev/tools/bolt-python/concepts/view-submissions/)
 - [action](https://docs.slack.dev/tools/bolt-python/concepts/actions/)
-- [File Upload](https://docs.slack.dev/tools/python-slack-sdk/tutorial/uploading-files/)
+- [File Upload](https://docs.slack.dev/tools/python-slack-sdk/tutorialuploading-files/)
+- [block kit builder](https://docs.slack.dev/block-kit/)
+- [colors](https://matplotlib.org/2.0.2/examples/color/named_colors.html)
+- [ax.text](https://matplotlib.org/stable/gallery/text_labels_and_annotations/text_alignment.html)
+- [math.radians](https://anagraft.com/column/articleID=638/)
 
-### 今後実装したいこと
-- データベースに保存したライフログ入力値を、ユーザーID毎に集計しグラフに反映させたい
-- チャートを24hスタイルにし、ログを投稿して学習仲間と共有しモチベーションを保ちたい
 
 

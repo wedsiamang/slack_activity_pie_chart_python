@@ -17,13 +17,16 @@ def init_db(DB_NAME = "graphdia.db"):
     c.execute('''
         CREATE TABLE IF NOT EXISTS posts (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_id INTEGER NOT NULL unique,
-        date text not null unique,
+        user_id INTEGER NOT NULL ,
+        date text not null ,
+        subject text,
+        start_time text,
+        end_time text,
+        duration text,
         data_json text,
         image text,
-        updated_at text,
-        unique(user_id,date)
-        )
+        created_at text DEFAULT CURRENT_TIMESTAMP,
+        updated_at text)
         ''')
     conn.close()
 
@@ -33,7 +36,8 @@ def add_user(user_name,slack_id,settings):
     try:
         with conn:
             c.execute(
-            "Insert or ignore into users (user,slack_id,settings_json) values (?,?,?)",(user_name,slack_id,settings,)
+            "Insert or ignore into users (user,slack_id,settings_json) values (?,?,?)",
+            (user_name,slack_id,settings,)
           #  "Insert into users (slack_id) Values (?) ",(slack_id,)
             )
     except Exception as e:
@@ -57,26 +61,36 @@ def find_id(get_user_id):
     finally:
         conn.close()
 
-def add_posts(get_user_id,today,activity):
+def  add_posts(user_id,date,subject,start_time,end_time,total_minutes):
     conn = sqlite3.connect(DB_NAME)
     c = conn.cursor()
     try:
         with conn:
-            print(get_user_id,today,activity)
             c.execute(
-                """Insert into posts (user_id,date,data_json) 
-                values (?,?,?)
-                on conflict(user_id,date) do update set 
-                data_json = excluded.data_json
-
-            """,
-            (get_user_id,today,activity))
+            "Insert  into posts (user_id,date,subject,start_time,end_time,duration) values (?,?,?,?,?,?)",
+                (user_id,date,subject,start_time,end_time,total_minutes,
+                ))
     except Exception as e:
-        print(traceback.print_exc())
+            print(traceback.print_exc())
     finally:
         conn.close()
 
+def find_todays_study(user_id,date):
+    conn = sqlite3.connect(DB_NAME)
+    c = conn.cursor()
+    try:
+        with conn:
+            c.execute(
+                "Select subject,start_time,end_time From posts where user_id = ? AND date = ? order by start_time",(user_id,date)
+            )
+            rows = c.fetchall()
+            print(date)
+            return rows
 
+    # except Exception as e:
+    #     print(traceback.print_exc())
+    finally:
+       conn.close()
 
 
 
